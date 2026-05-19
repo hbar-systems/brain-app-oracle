@@ -1,0 +1,53 @@
+# The Oracle — brain-app manifest
+#
+# A Delphi-style brain-app: you ask a question, your brain answers in cryptic
+# "oracle voice" — evocative, ambiguous, drawn from your own corpus. A mirror
+# held at an angle, not a prophecy. Fun-game framing; for self-reflection, not
+# divination (see the disclaimer in index.html and README).
+#
+# Schema: registry/schema/brain/app.schema.json (in hbar.world)
+# Created: 2026-05-19
+#
+# Uses the `llm.complete` bridge intent — the brain RAG-retrieves over the
+# read-mode layers below, so the oracle's voice is grounded in the operator's
+# own writing. Standalone (no host) it speaks from a local line-pool instead.
+
+dialect: brain-app/v1
+id: oracle
+name: Oracle
+version: 0.1.0
+description: Ask your brain in oracle voice. A Delphi-style reading drawn from your own corpus — for reflection, not divination.
+license: AGPL-3.0
+
+author:
+  name: hbar
+  url: https://hbar.systems
+  contact: hello@hbar.systems
+
+repo: https://github.com/hbar-systems/brain-app-oracle
+
+tab:
+  label: Oracle
+  route: /oracle
+  order: 50
+
+entries:
+  ui_bundle: ./
+
+# The oracle's answer is generated via `llm.complete`, which RAG-retrieves
+# over the layers below — so the cryptic voice is grounded in the operator's
+# own corpus, not a generic fortune. The app holds no key and picks no model.
+permissions:
+  - llm.invoke
+
+requires_layers:
+  - layer: semantic
+    mode: read
+  - layer: episodic
+    mode: read
+
+requires_endpoints:
+  - POST /chat/rag
+
+engines:
+  brainfoundry-nous: ">=0.8.4"
